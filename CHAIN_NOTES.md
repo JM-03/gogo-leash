@@ -153,6 +153,16 @@ detection false in Node, EIP-6963 discovery empty, constants, owner
 address derivation) — suite now 37 Node + 31 Forge + 11 red-team = 79
 automated checks.
 
+**Badge flip — VERIFIED 30 Nov ~20:33 WIB.** The push alone did not flip
+it (still Declared minutes after the push), so the owner pressed "Check
+again" on the My space page (`build.qorechain.io/me`, Gogo Leash card —
+the button lives there, not on the public project page). After the re-scan
+the project page shows **QoreX integrations — Verified** and **QoreChain SDK
+— Verified**, with all five network features still Verified. Independently
+re-checked via a page fetch the same minute. One quirk: the My space card
+still reads "VERIFIED SDKS: 0 of 1 declared" after reload — a stale counter
+on that card only; the project page (what judges see) is Verified.
+
 ## Local test evidence, v2 (no chain)
 
 - `forge test`: 31 passed, 0 failed (11 v1 + 20 v2, incl. the
