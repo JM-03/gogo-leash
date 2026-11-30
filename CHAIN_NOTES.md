@@ -163,6 +163,25 @@ re-checked via a page fetch the same minute. One quirk: the My space card
 still reads "VERIFIED SDKS: 0 of 1 declared" after reload — a stale counter
 on that card only; the project page (what judges see) is Verified.
 
+## UI polish + live-surface checks (1 Dec, Elgi: "unggulin QoreGuard, poles UI")
+
+Not stuck — three upgrades, all shipped 1 Dec ~06:30 WIB (commit 9d41df2):
+- **Console:** rolling-24h spend now has a visual progress bar (spent vs cap);
+  badges row under the subtitle (79 automated checks · red-team 11/11 ·
+  QoreX integrations — Verified); a "Daily live runs" section (runs #10–#13
+  all green, 15 payments / 11.5 QOR, link to DAILY_RUNS.md); the payments
+  table now states the +12 run payments and the 15 / 11.5 total.
+- **Lab:** the stale "Real payments 5 PAID" stat fixed to **15 · 11.5 QOR**;
+  a new "Tripwire — fired live, 30 Nov" section (trip tx + unpause tx).
+- **Live-surface checks** (`scripts/live-checks.mjs`, `npm run checks:live`):
+  12 read-only checks against the DEPLOYED console + lab pages (HTTP 200,
+  v2 address, QoreX section + bundle, 79-checks badge, daily-runs section,
+  3 attack buttons, tripwire section) — **12/12 passed** on the live pages
+  after the push. This is the answer to QoreGuard's "47 read-only checks":
+  they check their repo; we check the pages the judges actually open.
+  Screenshot-tested at 1280px + 360px, no overflow; `npm test` still green
+  (37 Node + 31 Forge).
+
 ## Local test evidence, v2 (no chain)
 
 - `forge test`: 31 passed, 0 failed (11 v1 + 20 v2, incl. the
