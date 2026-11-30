@@ -13,7 +13,7 @@ Deadline: 2 Dec 2026 23:59 UTC = 3 Dec 06:59 WIB.
 | Video ≤ 3 min | Done — 86 s, `video/gogo-leash-demo.mp4` (English narration, real screen recording — live console, terminal, attack lab; GitHub does not preview-play a file this size — judges download it). Re-recorded against vault v2 28 Nov ~05:15 WIB (sha256 `4f183bdc35…`, 3.14 MB): console, terminal, lab and close card all show the v2 address; narration unchanged. |
 | Live demo (no clone needed) | Done — console https://jm-03.github.io/gogo-leash/console/ · attack lab https://jm-03.github.io/gogo-leash/lab/ |
 | Red-team attack suite | Done — 11/11 attacks blocked, `scripts/redteam.mjs` (read-only, reruns against the live vault) + `REDTEAM.md` scorecard |
-| Tests from a clean clone | Done — 31/31 Forge + 33/33 Node, one command: `npm install && npm test` (re-verified 30 Nov on HEAD 253c384: fresh clone, npm install 29 s, 33/33 Node + 31/31 Forge, exit 0) |
+| Tests from a clean clone | Done — 31/31 Forge + 37/37 Node, one command: `npm install && npm test` (re-verified 30 Nov on HEAD f773682: fresh clone, npm install 25 s, 37/37 Node + 31/31 Forge, exit 0) |
 | Testnet address used | `qor109mtxsjsry5v9d0gl8xhpavkhlce240edhxftr` (owner/guardian, throwaway) |
 | Gas wallet | `qor1pk2muymrj4ps4ual2h48qf3rvz9n2f8aulgluv` (throwaway) |
 | Vault contract address | Done — v2 `0x9C254f3bBAFa6d4C03196c8C65C0d30F2cD57B0f` (chain 9800, deploy tx `0x330924e9be043d6649ce750710ab327e3e86098a9e9cf9a505cbbb75ba62d530`, 3 QOR deposit, live 28 Nov; v1 was `0xC82274b045f7481C953f3DC0e88e9e54B308Dfd4`) |

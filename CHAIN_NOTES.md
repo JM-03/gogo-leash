@@ -161,6 +161,8 @@ automated checks.
   Re-verified from a clean clone 28 Nov ~05:00 WIB (`npm install && npm test`).
   Re-verified again 30 Nov on HEAD 253c384 (npm install 29 s, 33/33 Node +
   31/31 Forge, exit 0).
+  Re-verified again 30 Nov on HEAD f773682 (npm install 25 s, 37/37 Node +
+  31/31 Forge, exit 0).
 - `node --test agent/`: 33 passed, 0 failed (13 policy + signal, 6 tripwire
   rule, 10 MCP server, 4 vendor-sig).
 
