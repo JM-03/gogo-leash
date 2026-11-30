@@ -1,7 +1,7 @@
 # Gogo Leash — a post-quantum treasury guardian for an AI trading desk
 
 [![Chain: QoreChain diana testnet](https://img.shields.io/badge/chain-QoreChain%20diana%20testnet-6b5ce7)](https://explore.qore.network)
-[![Tests: 31/31 Forge + 33/33 Node](https://img.shields.io/badge/tests-31%2F31%20Forge%20%2B%2033%2F33%20Node-green)](CHAIN_NOTES.md)
+[![Tests: 31/31 Forge + 37/37 Node](https://img.shields.io/badge/tests-31%2F31%20Forge%20%2B%2037%2F37%20Node-green)](CHAIN_NOTES.md)
 [![Cost: $0 testnet](https://img.shields.io/badge/cost-%240%20testnet-blue)](CHAIN_NOTES.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -40,11 +40,12 @@ unless the chain says so**:
 | **Q-Day drill** | forged PQ signature refused (`BadPqcSignature`); real 0.8 QOR withdrawal paid — tx [`0xe5e33881dbe9b183505d6b4b31f5d480264a33d9ab5a335b4ab47f8b0b08e45b`](https://explore.qore.network/tx/6FD5D69E45DDFB8240DD2019A5BFC335607CF7BDF90DD7CC30A44BC585DD5AC4) |
 | **Vendor signatures** | the vendor signs each invoice with its own ML-DSA-87 key; the agent verifies it locally + against the on-chain `pqcVerify` precompile before paying — real invoice `INV-2026-11-001` VERIFIED, tampered + wrong-amount REFUSED — see `agent/vendor-sig.mjs` |
 | **MCP server** | read-only stdio JSON-RPC (`agent/mcp-server.mjs`, 5 tools: vault status, proposals, evaluation, drill, tripwire) — no keys, no spend |
+| **QoreX wallet** | the console connects QoreX read-only via `@qorechain/qorex-types` (vendored `docs/console/qorex-types.mjs`): shows the connected address + EVM chain, never signs or sends — see `agent/qorex-connect.test.mjs` |
 | **Daily live runs** | the agent runs itself every day on GitHub Actions (09:00 WIB): re-link, pay READY proposals, vault status, red-team, tripwire watch — see [DAILY_RUNS.md](DAILY_RUNS.md) |
 | **Red-team** | **11/11 attacks blocked** against the live vault — forged signature, unapproved payee, over-cap, replay, stolen agent key (live) + daily cap, kill switch, unregistered/unproven key (Forge) — see [REDTEAM.md](REDTEAM.md) |
 | **Tripwire (live)** | Fired 30 Nov ~10:37 WIB: 3 forged 0.5 QOR withdrawals reverted on chain, the watcher counted 3/3 and tripped the vault by itself (trip tx `0x85a33a1d…`), vault verified PAUSED, guardian reopened it (unpause tx `0xe0df770f…`) — balance stayed 1.0 QOR, nonce stayed 3 |
 | **Coverage** | Vault v2: 100% lines, 95.7% statements, 100% functions (`forge coverage`, 28 Nov); v1: 78% lines |
-| **Checks** | **75 automated checks, all green** — 31 Forge + 33 Node + 11 red-team (`npm run verify`) |
+| **Checks** | **79 automated checks, all green** — 31 Forge + 37 Node + 11 red-team (`npm run verify`) |
 
 ### Version history
 
@@ -73,8 +74,8 @@ agent can lose is its daily limit, and one transaction stops it.
 # tools: node >= 22, npm, foundry
 npm install
 npm run forge-std      # one-time: install forge-std
-npm test               # 33 Node tests + 31 Forge tests — green, no account needed
-npm run verify         # npm test + red-team suite (read-only, live vault) — 75 automated checks in total
+npm test               # 37 Node tests + 31 Forge tests — green, no account needed
+npm run verify         # npm test + red-team suite (read-only, live vault) — 79 automated checks in total
 ```
 
 ## Layout

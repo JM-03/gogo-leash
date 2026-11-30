@@ -40,6 +40,9 @@
   .pill.green { background:rgba(63,185,80,.15); color:var(--green); }
   .pill.red { background:rgba(248,81,73,.15); color:var(--red); }
   .muted { color:var(--muted); } .mono { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.82rem; }
+  button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:.55rem 1rem; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--blue); }
+  button:disabled { opacity:.55; cursor:default; }
   footer { color:var(--muted); font-size:.8rem; margin-top:1.5rem; }
 </style>
 </head>
@@ -52,6 +55,12 @@
   </header>
   <p class="sub">Post-quantum treasury guardian for an AI trading desk. Nothing moves unless the chain says so — ML-DSA-87 signature, allowlist, caps, kill switch. This page reads the vault straight from the public testnet RPC. No keys, no wallet, nothing is sent.</p>
   <div id="app">Loading live vault state…</div>
+  <section id="qorex">
+    <h2>Connect QoreX</h2>
+    <p class="muted" style="font-size:.9rem;margin:0 0 .7rem">Read-only: connect your QoreX wallet to see the address it would use here. Nothing is signed, nothing is sent — the vault still only moves on the guardian's ML-DSA-87 signature.</p>
+    <button id="qorex-connect" type="button">Connect QoreX</button>
+    <div id="qorex-result" class="muted" style="margin-top:.7rem;font-size:.9rem">Not connected.</div>
+  </section>
   <footer>
     <a href="https://github.com/JM-03/gogo-leash">github.com/JM-03/gogo-leash</a> ·
     <a href="../lab/">Try the attack lab →</a> ·
@@ -144,6 +153,45 @@ async function load() {
   document.getElementById('updated').textContent = 'updated ' + new Date().toLocaleTimeString();
 }
 load(); setInterval(load, 30000);
+</script>
+<script type="module">
+// QoreX wallet connect — read-only. Uses the vendored @qorechain/qorex-types
+// bundle (./qorex-types.mjs): detection helpers for what QoreX injects.
+// enable() + getKey() only show the connected address; this page never asks
+// QoreX to sign or send anything.
+import { isQorexInstalled, getQorexNative, discoverQorexEip1193, QOREX_DOWNLOAD_URLS, QORECHAIN_TESTNET_CHAIN_ID, QORECHAIN_TESTNET_EVM_CHAIN_ID } from './qorex-types.mjs';
+
+const btn = document.getElementById('qorex-connect');
+const out = document.getElementById('qorex-result');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const hex = bytes => '0x' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+
+btn.addEventListener('click', async () => {
+  btn.disabled = true;
+  try {
+    if (!isQorexInstalled()) {
+      out.innerHTML = `<p class="bad">QoreX not found in this browser.</p><p class="muted">Install the QoreX extension or open this page in the QoreX app: <a href="${QOREX_DOWNLOAD_URLS.chrome}">Chrome</a> · <a href="${QOREX_DOWNLOAD_URLS.firefox}">Firefox</a> · <a href="${QOREX_DOWNLOAD_URLS.ios}">iOS</a> · <a href="${QOREX_DOWNLOAD_URLS.android}">Android</a></p>`;
+      return;
+    }
+    const native = getQorexNative();
+    await native.enable(QORECHAIN_TESTNET_CHAIN_ID);
+    const key = await native.getKey(QORECHAIN_TESTNET_CHAIN_ID);
+    const evm = await discoverQorexEip1193({ timeoutMs: 500 });
+    let chain = 'unknown';
+    if (evm) { try { chain = await evm.request({ method: 'eth_chainId' }); } catch (_) { /* leave unknown */ } }
+    const chainOk = String(chain).toLowerCase() === '0x' + QORECHAIN_TESTNET_EVM_CHAIN_ID.toString(16);
+    out.innerHTML = `
+      <div class="row"><span class="k">QoreX address (native)</span><span class="v mono">${esc(key.bech32Address)}</span></div>
+      <div class="row"><span class="k">Same account (EVM)</span><span class="v mono">${esc(hex(key.address))}</span></div>
+      <div class="row"><span class="k">EVM chain</span><span class="v">${esc(chain)} ${chainOk ? '<span class="ok">· testnet 9800</span>' : '<span class="bad">· not testnet — switch QoreX to Testnet</span>'}</span></div>
+      <div class="row"><span class="k">Capabilities</span><span class="v mono">${esc((native.capabilities || []).join(', ') || 'none listed')}</span></div>
+      <p class="muted" style="font-size:.82rem">Connected read-only. This page never asks QoreX to sign or send anything.</p>`;
+  } catch (e) {
+    out.innerHTML = `<p class="bad">Could not connect: ${esc(e.message || e)}</p>`;
+  } finally {
+    btn.disabled = false;
+  }
+});
 </script>
 </body>
 </html>

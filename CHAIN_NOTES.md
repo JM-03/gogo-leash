@@ -127,6 +127,32 @@ nonce still 3. Guardian reopened it — unpause tx
 `5A1747C1393D6DD7DCE944F1A6EA4554A16F6C273E4BC306159477305CAFA113`, height
 11006353) — final state: kill switch off, tripwire 1 trip.
 
+## QoreX wallet integration (30 Nov, Elgi's go-ahead)
+
+The project page listed the "QoreX integrations" kit as **Declared** (what the
+team ticked) while "QoreChain SDK" was **Verified**. The site's own FAQ says a
+kit turns Verified when "the package appears by name in a dependency file in
+your repo (package.json, go.mod, Cargo.toml, pyproject and similar)" — and the
+check runs on every GitHub push. Before this change the repo had no QoreX
+package and the console never touched a wallet (QoreX was only used at fest
+registration, to link the testnet address).
+
+What changed: `@qorechain/qorex-types@0.1.0` added to `package.json`
+(`@qorechain/qorex-types` — types + detection helpers for `window.qorex`),
+its ESM bundle vendored as `docs/console/qorex-types.mjs` (7,341 bytes, no
+runtime deps, no CDN), and a **Connect QoreX** section on the public console
+(`docs/console/index.html`): it detects QoreX (`isQorexInstalled`), asks the
+wallet to connect (`native.enable("qorechain-diana")`), then shows the
+connected `qor1` address, the same account as an EVM address (on QoreChain
+the EVM address IS the bech32 payload bytes — verified: the owner
+`qor109mtx…` decodes to `0x7976B342…`), the EVM chain id (must be `0x2648`,
+testnet 9800), and the wallet's capabilities. **Read-only: the page never
+asks QoreX to sign or send anything.** Without QoreX installed it shows the
+official download links. Tests: `agent/qorex-connect.test.mjs` (4 tests:
+detection false in Node, EIP-6963 discovery empty, constants, owner
+address derivation) — suite now 37 Node + 31 Forge + 11 red-team = 79
+automated checks.
+
 ## Local test evidence, v2 (no chain)
 
 - `forge test`: 31 passed, 0 failed (11 v1 + 20 v2, incl. the

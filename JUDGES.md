@@ -20,14 +20,18 @@ payments; the **chain** decides whether they happen.
 - The vendor signs each invoice with its own ML-DSA-87 key; the agent
   verifies that signature locally and against the on-chain precompile
   before paying (`agent/vendor-sig.mjs`).
+- The console connects the QoreX wallet read-only (`@qorechain/qorex-types`,
+  vendored as `docs/console/qorex-types.mjs`): it shows the connected
+  address and the EVM chain, and never asks QoreX to sign or send anything.
+  Open the console in a browser with QoreX installed and click Connect QoreX.
 
 ## 2 minutes — run the checks (no keys, no funds, no network for tests)
 
 ```bash
 npm install            # 84 packages, ~20 s
-npm test               # 31/31 Forge + 33/33 Node, all green from a clean clone
+npm test               # 31/31 Forge + 37/37 Node, all green from a clean clone
 npm run verify         # npm test + the red-team suite (read-only, live vault)
-                       # 75 automated checks in total: 31 Forge + 33 Node + 11 red-team
+                       # 79 automated checks in total: 31 Forge + 37 Node + 11 red-team
 ```
 
 `forge coverage` (28 Nov): vault v2 100% lines, 95.7% statements,
