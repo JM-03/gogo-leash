@@ -104,7 +104,28 @@ Vault v2 after the payments: 0.7 QOR, nonce 3, spent in rolling window
 owner deposited 0.3 QOR (`0xb3d0356cf2212b18511e74e68343dc5ba8ee1422413bc0422aefa7ad9c8c7c33`,
 window `3F96A4FDD1CD40EE97543FA955285F0F8C658CBF67230A5AC1A22BAA34583B4A`) so the
 vault holds exactly 1.0 QOR — the figure the demo video narration states.
-Live tripwire demo (real reverted attacks → watcher trips) not yet run on v2.
+
+**Live tripwire demo — DONE 30 Nov ~10:37 WIB (Elgi's go-ahead).** Window
+`B465BDB219844BC6C77BE07622757B23958D31929F5D2C58D4BFE863DF54BCAE` (600
+blocks, 8 txs). Three forged 0.5 QOR withdrawals to the gas wallet, all
+REVERTED on chain:
+
+| # | Tx | Result | Native `MsgEthereumTx` record (explorer-resolvable) |
+| --- | --- | --- | --- |
+| 1 | `0xaa47ec9c893f2a0f5495bc7f52f26634cc8b95ac99341ac0b73b09cafa896914` | REVERTED | `23CC9EA51B9FBDF6B11E43CF817FE49C5DA834F954F80285D2981A1A49CD9295` (height 11006306) |
+| 2 | `0xe61309ffe271f744000c31ccebcae0045c580ef71da779e2dd431f2ae1db9c76` | REVERTED | `12223C50B1020CE78109E52CBADC5B727A23DD5AD4785272FD2A6A7BBB429385` (height 11006311) |
+| 3 | `0xc43c77f702a5d7bcb88b3c0bc82bd4addfa6f4f98d6a104ba0cc470527ee00fc` | REVERTED | `523F82CD9D336F2FAF8EB7E69F7375D0ED15EEF821F1E47DADBB1764B1FB7953` (height 11006317) |
+
+The watcher (`node agent/tripwire.mjs watch --once`) scanned the last 200
+blocks, counted **3/3 rejected withdraws in window**, and tripped the vault
+by itself — trip tx `0x85a33a1d3b500b1895a7b19351465980199aca78823dbe62cd1c77ef866659c4`
+(native `8DCA6007C75B58E10B173570A161F69F498C7CECA0CCA7E6B2F5F1F124DF8B7C`,
+height 11006344).
+Vault verified **PAUSED (by tripwire), 1 trip**, balance still 1.0 QOR,
+nonce still 3. Guardian reopened it — unpause tx
+`0xe0df770ffddf09941c5d7389a498f780c5a4f26cb82c84493615a2c206c187ea` (native
+`5A1747C1393D6DD7DCE944F1A6EA4554A16F6C273E4BC306159477305CAFA113`, height
+11006353) — final state: kill switch off, tripwire 1 trip.
 
 ## Local test evidence, v2 (no chain)
 
@@ -112,6 +133,8 @@ Live tripwire demo (real reverted attacks → watcher trips) not yet run on v2.
   midnight-crossing test — cap does NOT reset at midnight — and the
   window-sliding test, plus tripwire pause/unpause and v1-signature-dead-on-v2).
   Re-verified from a clean clone 28 Nov ~05:00 WIB (`npm install && npm test`).
+  Re-verified again 30 Nov on HEAD 253c384 (npm install 29 s, 33/33 Node +
+  31/31 Forge, exit 0).
 - `node --test agent/`: 33 passed, 0 failed (13 policy + signal, 6 tripwire
   rule, 10 MCP server, 4 vendor-sig).
 

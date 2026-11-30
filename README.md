@@ -7,7 +7,7 @@
 
 **Track:** Post-Quantum AI Agents — QoreChain "Build Before Q-Day" developer fest
 **Builder:** Gogo Maduro (solo) · **Chain:** QoreChain testnet `qorechain-diana` only
-**Status:** ✅ LIVE on testnet — vault v2 deployed (rolling 24h window + tripwire auto-pause), 12 agent payments paid (9.2 QOR across 4 runs, all hybrid-verified), Q-Day drill blocked a forged signature and a real guardian withdrawal paid; vendor-signed invoices verified before paying; read-only MCP server; the agent runs itself daily on GitHub Actions (runs #10–#12 green)
+**Status:** ✅ LIVE on testnet — vault v2 deployed (rolling 24h window + tripwire auto-pause), 12 agent payments paid (9.2 QOR across 4 runs, all hybrid-verified), Q-Day drill blocked a forged signature and a real guardian withdrawal paid; tripwire fired live 30 Nov (3 forged withdrawals → watcher tripped the vault by itself, then the guardian reopened it); vendor-signed invoices verified before paying; read-only MCP server; the agent runs itself daily on GitHub Actions (runs #10–#12 green)
 **Live demo (no install):** [treasury console](https://jm-03.github.io/gogo-leash/console/) — vault state read live from the chain · [attack lab](https://jm-03.github.io/gogo-leash/lab/) — try the 3 attacks yourself, then verify the real signature and the real payment
 
 An AI trading agent proposes payments and settlements, but **nothing moves
@@ -42,6 +42,7 @@ unless the chain says so**:
 | **MCP server** | read-only stdio JSON-RPC (`agent/mcp-server.mjs`, 5 tools: vault status, proposals, evaluation, drill, tripwire) — no keys, no spend |
 | **Daily live runs** | the agent runs itself every day on GitHub Actions (09:00 WIB): re-link, pay READY proposals, vault status, red-team, tripwire watch — see [DAILY_RUNS.md](DAILY_RUNS.md) |
 | **Red-team** | **11/11 attacks blocked** against the live vault — forged signature, unapproved payee, over-cap, replay, stolen agent key (live) + daily cap, kill switch, unregistered/unproven key (Forge) — see [REDTEAM.md](REDTEAM.md) |
+| **Tripwire (live)** | Fired 30 Nov ~10:37 WIB: 3 forged 0.5 QOR withdrawals reverted on chain, the watcher counted 3/3 and tripped the vault by itself (trip tx `0x85a33a1d…`), vault verified PAUSED, guardian reopened it (unpause tx `0xe0df770f…`) — balance stayed 1.0 QOR, nonce stayed 3 |
 | **Coverage** | Vault v2: 100% lines, 95.7% statements, 100% functions (`forge coverage`, 28 Nov); v1: 78% lines |
 | **Checks** | **75 automated checks, all green** — 31 Forge + 33 Node + 11 red-team (`npm run verify`) |
 

@@ -57,8 +57,12 @@ at 00:01 would both pass. **Fixed in v2 (deployed 28 Nov 2026):** the cap is
 a **rolling 24h window**, proven by a midnight-crossing test and a fuzz test
 over random payment sequences. V2 also adds a **tripwire**: 3 rejected
 withdrawals inside 1 hour auto-pause the vault until the guardian reopens
-it — proven in Forge + Node tests and the watcher code, but the live
-on-chain trip demo has not run yet.
+it — proven in Forge + Node tests and the watcher code, **and fired live on
+30 Nov 2026**: 3 forged withdrawals reverted on chain, the watcher counted
+3/3 and tripped the vault by itself (trip tx `0x85a33a1d…`), the vault was
+verified PAUSED, then the guardian reopened it (unpause tx `0xe0df770f…`).
+Balance stayed 1.0 QOR, nonce stayed 3 — the attacks cost the attacker
+gas and nothing else.
 
 Why attack 4 lists two expected reverts: v2 checks the rolling-window cap
 **before** the signature. While the window holds 2.3 QOR, replaying the

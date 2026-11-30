@@ -59,8 +59,11 @@ Hardest parts: the public CometBFT RPC closes connections from our environment, 
   rolling 24-hour window, proven by a midnight-crossing test and a fuzz
   test over random payment sequences.
 - Tripwire auto-pause is proven in Forge + Node tests and the watcher code
-  (`agent/tripwire.mjs`); the live on-chain trip demo (real reverted
-  attacks → watcher trips) has not run yet.
+  (`agent/tripwire.mjs`); the live on-chain trip demo **RAN 30 Nov ~10:37 WIB
+  (Elgi's go-ahead)**: 3 forged withdrawals reverted on chain, the watcher
+  counted 3/3 and tripped the vault by itself (trip tx `0x85a33a1d…`), vault
+  verified PAUSED, then the guardian reopened it (unpause tx `0xe0df770f…`).
+  Balance stayed 1.0 QOR, nonce stayed 3.
 - EVM-lane withdrawals are "classical" tier at the tx level — the PQ check
   is inside the contract via the precompile, not the tx signature.
   Labelled honestly wherever it appears.
