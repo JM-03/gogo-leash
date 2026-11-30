@@ -27,6 +27,7 @@ payments; the **chain** decides whether they happen.
 npm install            # 84 packages, ~20 s
 npm test               # 31/31 Forge + 33/33 Node, all green from a clean clone
 npm run verify         # npm test + the red-team suite (read-only, live vault)
+                       # 75 automated checks in total: 31 Forge + 33 Node + 11 red-team
 ```
 
 `forge coverage` (28 Nov): vault v2 100% lines, 95.7% statements,

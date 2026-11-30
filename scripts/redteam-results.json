@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-27T22:00:27.874Z",
+  "runAt": "2026-11-30T02:05:59.598Z",
   "vault": "0x9C254f3bBAFa6d4C03196c8C65C0d30F2cD57B0f",
   "score": "11/11",
   "results": [
@@ -28,7 +28,7 @@
       "id": 4,
       "name": "Replay of real withdrawal 0xe5e33881db… (nonce already spent)",
       "expected": "0xf35e1976 or 0x92ec8899",
-      "got": "0x92ec8899",
+      "got": "0xf35e1976",
       "blocked": true
     },
     {

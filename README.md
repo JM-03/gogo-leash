@@ -7,7 +7,7 @@
 
 **Track:** Post-Quantum AI Agents — QoreChain "Build Before Q-Day" developer fest
 **Builder:** Gogo Maduro (solo) · **Chain:** QoreChain testnet `qorechain-diana` only
-**Status:** ✅ LIVE on testnet — vault v2 deployed (rolling 24h window + tripwire auto-pause), 3 agent payments paid, Q-Day drill blocked a forged signature and a real guardian withdrawal paid; vendor-signed invoices verified before paying; read-only MCP server; the agent runs itself daily on GitHub Actions
+**Status:** ✅ LIVE on testnet — vault v2 deployed (rolling 24h window + tripwire auto-pause), 12 agent payments paid (9.2 QOR across 4 runs, all hybrid-verified), Q-Day drill blocked a forged signature and a real guardian withdrawal paid; vendor-signed invoices verified before paying; read-only MCP server; the agent runs itself daily on GitHub Actions (runs #10–#12 green)
 **Live demo (no install):** [treasury console](https://jm-03.github.io/gogo-leash/console/) — vault state read live from the chain · [attack lab](https://jm-03.github.io/gogo-leash/lab/) — try the 3 attacks yourself, then verify the real signature and the real payment
 
 An AI trading agent proposes payments and settlements, but **nothing moves
@@ -36,13 +36,21 @@ unless the chain says so**:
 | **Vault v2** | [`0x9C254f3bBAFa6d4C03196c8C65C0d30F2cD57B0f`](https://explore.qore.network/address/0x9C254f3bBAFa6d4C03196c8C65C0d30F2cD57B0f) — 3 QOR deposit, 1.0 QOR after 3 withdrawals + a 0.3 QOR top-up (28 Nov, tx `0xb3d0356c…`) so the vault holds exactly what the demo video states (rolling 24h window, tripwire) |
 | **Owner / guardian** | `qor109mtxsjsry5v9d0gl8xhpavkhlce240edhxftr` (EVM `0x7976B342501928c2b5E8f9cd70f596bfF19555f9`) |
 | **Agent link** | 1 QOR/payment, 3 QOR/day, 24h, tier `pqc` hybrid-verified — tx `9C1A4B49C83E3DCD1B9299025A7C5410C831041D1DA0E6C67614CF9770495938` |
-| **Payments paid** | 0.8 / 0.5 / 1.0 QOR — txs `F96612BECA02D6337A4E53488DD5699C3E1336783CF743905327B68E3F3091B6`, `CC6672ABB4B8A9F7A994514A51029C6F889F7A5E46E857C6C38FDBE6CC00D7B2`, `1B08400B39C3F2FECF77B3541C449BE16A913D2B28E0F96A028DC26257C2AC56` |
+| **Payments paid** | 12 payments, 9.2 QOR — first run 0.8 / 0.5 / 1.0 QOR, txs `F96612BECA02D6337A4E53488DD5699C3E1336783CF743905327B68E3F3091B6`, `CC6672ABB4B8A9F7A994514A51029C6F889F7A5E46E857C6C38FDBE6CC00D7B2`, `1B08400B39C3F2FECF77B3541C449BE16A913D2B28E0F96A028DC26257C2AC56`, then the same 3 READY proposals paid again in each daily run (#10–#12, 2.3 QOR each) — see the run log in [DAILY_RUNS.md](DAILY_RUNS.md) |
 | **Q-Day drill** | forged PQ signature refused (`BadPqcSignature`); real 0.8 QOR withdrawal paid — tx [`0xe5e33881dbe9b183505d6b4b31f5d480264a33d9ab5a335b4ab47f8b0b08e45b`](https://explore.qore.network/tx/6FD5D69E45DDFB8240DD2019A5BFC335607CF7BDF90DD7CC30A44BC585DD5AC4) |
 | **Vendor signatures** | the vendor signs each invoice with its own ML-DSA-87 key; the agent verifies it locally + against the on-chain `pqcVerify` precompile before paying — real invoice `INV-2026-11-001` VERIFIED, tampered + wrong-amount REFUSED — see `agent/vendor-sig.mjs` |
 | **MCP server** | read-only stdio JSON-RPC (`agent/mcp-server.mjs`, 5 tools: vault status, proposals, evaluation, drill, tripwire) — no keys, no spend |
 | **Daily live runs** | the agent runs itself every day on GitHub Actions (09:00 WIB): re-link, pay READY proposals, vault status, red-team, tripwire watch — see [DAILY_RUNS.md](DAILY_RUNS.md) |
 | **Red-team** | **11/11 attacks blocked** against the live vault — forged signature, unapproved payee, over-cap, replay, stolen agent key (live) + daily cap, kill switch, unregistered/unproven key (Forge) — see [REDTEAM.md](REDTEAM.md) |
 | **Coverage** | Vault v2: 100% lines, 95.7% statements, 100% functions (`forge coverage`, 28 Nov); v1: 78% lines |
+| **Checks** | **75 automated checks, all green** — 31 Forge + 33 Node + 11 red-team (`npm run verify`) |
+
+### Version history
+
+| Version | What changed | Evidence |
+| --- | --- | --- |
+| v1 (27 Nov) | PQ-signed withdrawals + allowlist + caps + kill switch; UTC calendar-day cap | vault `0xC82274b0…`, 2 withdrawals, 11 Forge tests |
+| v2 (28 Nov) | rolling 24h window (closes the v1 midnight hole) + tripwire auto-pause + v1 signatures dead | vault `0x9C254f3b…`, 3 withdrawals, 31 Forge tests, fuzz-tested window accounting |
 
 ## The Q-Day drill (the demo)
 
@@ -65,7 +73,7 @@ agent can lose is its daily limit, and one transaction stops it.
 npm install
 npm run forge-std      # one-time: install forge-std
 npm test               # 33 Node tests + 31 Forge tests — green, no account needed
-npm run verify         # npm test + red-team suite (read-only, live vault)
+npm run verify         # npm test + red-team suite (read-only, live vault) — 75 automated checks in total
 ```
 
 ## Layout
@@ -89,6 +97,9 @@ npm run verify         # npm test + red-team suite (read-only, live vault)
 | `.github/workflows/daily-agent.yml` | Daily live agent run (09:00 WIB) — see [DAILY_RUNS.md](DAILY_RUNS.md) |
 | `scripts/window.mjs` | Open/check the EVM authorisation window (deploy path) |
 | `scripts/redteam.mjs` | Red-team suite (read-only, 11 attacks vs the live v2 vault) |
+| `deployment.json` | Machine-readable deployment record: vault v2, chain, caps, proof totals, video hash |
+| `CBOM.md` | Cryptographic bill of materials: every primitive, key and precompile the system relies on |
+| `DECISIONS.md` | The 9 big design decisions and why each was made |
 
 ## Quickstart (testnet only, throwaway keys only)
 
