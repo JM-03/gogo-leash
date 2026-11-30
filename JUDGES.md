@@ -32,6 +32,7 @@ npm install            # 84 packages, ~20 s
 npm test               # 31/31 Forge + 37/37 Node, all green from a clean clone
 npm run verify         # npm test + the red-team suite (read-only, live vault)
                        # 79 automated checks in total: 31 Forge + 37 Node + 11 red-team
+npm run checks:live    # 12 more checks against the deployed console + lab pages
 ```
 
 `forge coverage` (28 Nov): vault v2 100% lines, 95.7% statements,

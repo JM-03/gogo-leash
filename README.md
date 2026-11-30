@@ -43,6 +43,7 @@ unless the chain says so**:
 | **QoreX wallet** | the console connects QoreX read-only via `@qorechain/qorex-types` (vendored `docs/console/qorex-types.mjs`): shows the connected address + EVM chain, never signs or sends — see `agent/qorex-connect.test.mjs` |
 | **Daily live runs** | the agent runs itself every day on GitHub Actions (09:00 WIB): re-link, pay READY proposals, vault status, red-team, tripwire watch — see [DAILY_RUNS.md](DAILY_RUNS.md) |
 | **Red-team** | **11/11 attacks blocked** against the live vault — forged signature, unapproved payee, over-cap, replay, stolen agent key (live) + daily cap, kill switch, unregistered/unproven key (Forge) — see [REDTEAM.md](REDTEAM.md) |
+| **Live surface checks** | `npm run checks:live` — 12 checks against the deployed console + lab pages (v2 address, QoreX section, attack buttons, tripwire) — see `scripts/live-checks.mjs` |
 | **Tripwire (live)** | Fired 30 Nov ~10:37 WIB: 3 forged 0.5 QOR withdrawals reverted on chain, the watcher counted 3/3 and tripped the vault by itself (trip tx `0x85a33a1d…`), vault verified PAUSED, guardian reopened it (unpause tx `0xe0df770f…`) — balance stayed 1.0 QOR, nonce stayed 3 |
 | **Coverage** | Vault v2: 100% lines, 95.7% statements, 100% functions (`forge coverage`, 28 Nov); v1: 78% lines |
 | **Checks** | **79 automated checks, all green** — 31 Forge + 37 Node + 11 red-team (`npm run verify`) |
