@@ -34,14 +34,15 @@ alarm — check the Actions log, not a silent failure.
 | #10 | 28 Nov 02:10 | ✅ success — [46054697319](https://github.com/JM-03/gogo-leash/actions/runs/46054697319) | 3 paid, 2.3 QOR | 11/11 | 0/3 |
 | #11 | 28 Nov ~16:50 | ✅ success — [46132335953](https://github.com/JM-03/gogo-leash/actions/runs/46132335953) | 3 paid, 2.3 QOR | 11/11 | 0/3 |
 | #12 | 29 Nov ~16:53 | ✅ success — [46249618997](https://github.com/JM-03/gogo-leash/actions/runs/46249618997) | 3 paid, 2.3 QOR | 11/11 | 0/3 |
+| #13 | 30 Nov ~18:08 | ✅ success — [46406520679](https://github.com/JM-03/gogo-leash/actions/runs/46406520679) | 3 paid, 2.3 QOR | 11/11 | 0/3 |
 
 Scheduled for 09:00 WIB, the runs actually land around 16:50 WIB —
-GitHub's cron queue is slow at 02:00 UTC. One green run per day is what
-matters, and that holds.
+GitHub's cron queue is slow at 02:00 UTC (run #13 landed 18:08 WIB, the
+slowest yet). One green run per day is what matters, and that holds.
 
 Together with the first hand-run agent session (28 Nov ~00:45 WIB, 3 paid,
-2.3 QOR), the agent has paid **12 payments totalling 9.2 QOR**, all hybrid
-ML-DSA-87 verified, with 8 proposals refused as designed (2 per run).
+2.3 QOR), the agent has paid **15 payments totalling 11.5 QOR**, all hybrid
+ML-DSA-87 verified, with 10 proposals refused as designed (2 per run).
 
 ## Activation (needs Elgi, once, in the GitHub web UI)
 
@@ -63,7 +64,8 @@ schedule.
 
 ## Runway
 
-Each run pays ~2.3 QOR from the owner account. The owner held **79.09 QOR**
-(verified 30 Nov via the testnet REST API) — about **34 days** of daily
-runs, past the 16 Dec judging. Top up from the faucet (100 QOR / 24 h) if
-it ever runs low.
+Each run pays ~2.3 QOR from the owner account. The owner held **76.20 QOR**
+(verified 30 Nov ~20:05 WIB via the testnet REST API, after run #13 paid
+2.3 QOR and the morning's tripwire demo spent ~0.59 QOR on gas) — about
+**26–33 days** of daily runs, past the 16 Dec judging. Top up from the
+faucet (100 QOR / 24 h) if it ever runs low.
