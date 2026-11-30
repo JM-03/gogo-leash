@@ -182,6 +182,28 @@ Not stuck — three upgrades, all shipped 1 Dec ~06:30 WIB (commit 9d41df2):
   Screenshot-tested at 1280px + 360px, no overflow; `npm test` still green
   (37 Node + 31 Forge).
 
+## Audit round 2 (1 Dec ~06:45 WIB, Elgi: "upgrade kerjaan loo")
+
+Full numbers sweep, every figure checked against its live source:
+- Vault v2 re-read live: 1.0 QOR, nonce 3, spent in window 0, kill switch
+  off — matches every doc. Owner 76.201116 QOR, unchanged since run #13.
+  Run #14 not yet fired (lands ~16:50 WIB today).
+- Stale-number grep across all docs + pages: CLEAN — the only "old"
+  figures are correctly dated historical records (e.g. the 253c384
+  fresh-clone line). 17 citations of the current totals (15 / 11.5, 79, 37/37)
+  all agree.
+- **2 fixes from the sweep:** (1) console "Expires" row said "28 Nov 2026,
+  18:19 WIB (link was live for the demo run)" — stale; the workflow
+  re-links every daily run, so it now reads "re-linked every daily run —
+  last link from run #13 (30 Nov ~18:08 WIB · 24 h)". (2) deployment.json
+  owner balance updated 79.09 (30 Nov morning) → **76.20 (1 Dec)** and the
+  vault state key re-dated to state_2026_12_01 with this morning's verified
+  values.
+- Video decision: NOT re-recorded. The footage is still truthful — vault
+  1 QOR / nonce 3, and the narration never claims the new badges/daily-runs
+  UI. The polished console is what judges see live; the video is a record,
+  not a live mirror.
+
 ## Local test evidence, v2 (no chain)
 
 - `forge test`: 31 passed, 0 failed (11 v1 + 20 v2, incl. the
