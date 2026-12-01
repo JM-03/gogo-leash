@@ -48,12 +48,19 @@ owner's wallet.
   guardian trips manually or the next scheduled scan fires. The daily
   agent run's scan is NOT a real-time fallback for the 1-hour tripwire
   window — an independent review (round 2, 1 Dec) called that out, and
-  it is right. Since 1 Dec the watcher also runs **hourly**
-  (`.github/workflows/tripwire-watch.yml`), so a burst of 3 forged
-  withdrawals is caught by the next run, worst case ~1–2 h given GitHub's
-  cron queue. That is near-real-time, not real-time: a persistent daemon
-  would still be faster. Running the watcher on multiple independent
-  nodes remains a documented future step.
+  it is right. Since 1 Dec the watcher runs **every 15 minutes from a
+  VM cron** (`qorechain-tripwire-watch`), so a burst of 3 forged
+  withdrawals is caught within ~15 min. The scan is read-only and costs
+  nothing on a clean run: a window is opened ONLY when a trip must land,
+  because a window-open costs ~0.1 QOR in fees (opening one every 15
+  min would drain the owner account, ~9.6 QOR/day). The GitHub hourly
+  workflow (`.github/workflows/tripwire-watch.yml`) is only a backup —
+  and a weak one: GitHub's cron queue delivers this repo's scheduled
+  runs ~8h late (daily runs #11/#12/#13 landed 7h50m–9h08m after
+  schedule, three days running), so an hourly schedule does not mean
+  hourly detection. A persistent daemon would still be faster than a
+  15-minute poll; running the watcher on multiple independent nodes
+  remains a documented future step.
 - **EVM lane honesty.** Ethereum-style transactions carry no post-quantum
   signature (`qore-cli pq status` reports `tier: classical, reason:
   evm_lane`). The vault's PQ protection is the contract checking an

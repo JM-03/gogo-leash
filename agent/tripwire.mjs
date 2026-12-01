@@ -34,7 +34,11 @@ const diana = defineChain({
 
 /// First 4 bytes of withdraw(address,uint256,bytes).
 export const WITHDRAW_SELECTOR = "0x31f09265";
-export const SCAN_BLOCKS = 200;
+/// Blocks scanned per watch run. 400 blocks ≈ 40 min at ~6s/block: the
+/// 15-min VM cron then has ~25 min of margin, so one skipped run (or a
+/// block-time spike) still leaves the last hour's failures in view.
+/// (Round-3 review: 200 blocks left only a 5-min margin — too brittle.)
+export const SCAN_BLOCKS = 400;
 export const POLL_SECONDS = 60;
 
 const abi = parseAbi([

@@ -293,6 +293,67 @@ hidden_files (gemini-review-r2-2026-12-01.txt).
   Sealing needs new crypto and a new agent flow — out of scope before
   the deadline.
 
+## Independent second-model review, ROUND 3 — adversarial (1 Dec ~08:50 WIB)
+
+Same reviewer, briefed to audit the round-2 fix itself. Flagship 503'd
+a 4th time, so it ran on gemini-3.5-flash-lite. Full text in the goal
+workspace hidden_files (gemini-review-r3-2026-12-01.txt).
+- **Score 4.0/5, verdict: "a masterclass in technical documentation
+  and tactical test harness engineering that ultimately papers over a
+  decoupled vault-agent architecture and a centralized automation trust
+  root."** Down from 4.2 — the fix solved the cost bleeding but exposed
+  deeper issues.
+- **Finding 1 (real, FIXED same morning): SCAN_BLOCKS=200 left only a
+  5-min margin** over the 15-min cadence — one skipped run or a
+  block-time spike and the tail of the window falls out of view.
+  Fixed: SCAN_BLOCKS 200 → 400 (~40 min coverage, ~25 min margin);
+  live scan verified 0/3 in ~81s; full suite still green (37 Node +
+  31 Forge).
+- **Finding 2 (residual, accepted): fire-then-retry race** — the trip
+  needs a window opened AFTER detection, so detection and remediation
+  are not atomic. The margin is the 1h window (detection to trip is
+  seconds), and the next 15-min run retries — accepted as a residual,
+  not fixed.
+- **Finding 3 (answered, not a flaw): VM cron vs GitHub reliability**
+  — the reviewer called the VM cron a "sleight-of-hand" with no
+  alerting or history. Answer: runtime crons persist across VM
+  replacements (the Agentware 5-min watchdogs have run for days
+  through ~hourly restarts) and the job's failures surface in this
+  chat by design; GitHub Actions' public log does not make its 8h
+  late delivery any faster.
+- **Finding 4 (NEW, sharpest — answered, blast radius bounded):
+  guardian key exposure in automation.** The watcher needs the
+  guardian's PRIVATE_KEY in the VM env / GitHub secrets to submit
+  trip(), so the "offline cold guardian" story collapses — the key
+  sits where the agent runs. Answer, honestly: the boundary IS real
+  (automation needs the key — documented in tripwire.mjs itself), but
+  the blast radius is testnet-only throwaway funds (vault holds 1.0
+  QOR, owner ~76 QOR testnet, no real money). A mainnet deployment
+  would need a separate trip-only key or a multisig — documented as
+  future work, not pretended away.
+- **Findings 5–6 (repeat of round 2, answers stand):** vault/agent
+  disconnect and static replay loop — same answers as round 2 (two
+  lanes by design; recurring bills re-evaluated fresh each run).
+- **Author's own audit BEFORE round 3 (this matters more than the
+  score): the round-2 fix itself had two holes**, found by re-reading
+  the code, not by Gemini: (a) GitHub cron latency — daily runs
+  #11/#12/#13 landed 7h50m–9h08m after schedule (event=schedule,
+  verified via gh api), so an hourly GitHub cron does NOT deliver
+  hourly detection; (b) cost — a window-open is ~0.1 QOR in fees, so
+  opening one before every scan would cost 2.4 QOR/day hourly and
+  9.6 QOR/day at 15-min cadence. Fix: 15-min VM cron
+  (qorechain-tripwire-watch, first run 1 Dec 08:55 WIB), scan-first —
+  a clean scan costs nothing, a window opens only when a trip must
+  land. The GitHub workflow was restructured the same way (scan first,
+  open window + re-run only if steps.scan.outcome == 'failure').
+  **Own goal on the workflow edit: the first restructure (commit
+  2a84328) accidentally dropped the "Write testnet keys" step — the
+  browser pasted exactly what was sent, and what was sent was missing
+  it. Caught by diffing remote vs local before testing; fixed by a
+  full-file replace (commit 15edfb7) and verified by diff + a manual
+  dispatch run.** Lesson: never trust a pasted file without a diff
+  against the source.
+
 ## Rival re-check (1 Dec ~07:52 WIB) + judge-repro script
 
 - QoreGuard pushed 30 Nov 22:47 UTC (05:47 WIB, 30 min after my 05:17
