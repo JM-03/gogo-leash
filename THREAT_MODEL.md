@@ -35,6 +35,19 @@ owner's wallet.
 - **Smart-contract bugs.** The vault is unaudited demo code (testnet only).
   `audit/` in Workshop 2's example shows the pattern we followed: draft,
   audit, fix, re-audit. This repo has local tests, not a professional audit.
+- **Payment log grows forever.** `payments` is append-only: every
+  withdrawal adds storage that is never pruned. But a withdrawal's gas is
+  bounded by the payments *inside the last 24 hours*, not by the log's
+  total length — `spentInWindowAmount()` walks newest-first and stops at
+  the first entry older than the cutoff. Spamming the log would also need
+  a guardian ML-DSA-87 signature per withdrawal and is capped at 3 QOR/day,
+  so this is state bloat, not a drain vector. Pruning stale entries is a
+  documented future improvement, not a live risk at demo scale.
+- **Tripwire watcher is a single off-chain process.** If the watcher is
+  down during an attack, the vault loses automatic tripping until the
+  guardian trips manually or the next daily CI run
+  (`tripwire.mjs watch --once`) fires. Running the watcher on multiple
+  independent nodes is a documented future step.
 - **EVM lane honesty.** Ethereum-style transactions carry no post-quantum
   signature (`qore-cli pq status` reports `tier: classical, reason:
   evm_lane`). The vault's PQ protection is the contract checking an
