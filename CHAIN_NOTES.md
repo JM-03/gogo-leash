@@ -246,6 +246,53 @@ an on-chain re-verification — it trusted the tx hashes we recorded.
   root. No contract change: the vault is deployed and neither finding
   warrants a v3 redeploy two days before the deadline.
 
+## Independent second-model review, ROUND 2 — adversarial (1 Dec ~08:30 WIB, Elgi: "cari kekurangan lo aja")
+
+Same reviewer, briefed to prove the 4.9 wrong (package: repo at HEAD
+fe09630, 107 KB, plus the round-1 review and a header telling it to
+audit the round-1 answers against the code). Flagship 503'd again, so
+it ran on gemini-3.5-flash-lite. Full text in the goal workspace
+hidden_files (gemini-review-r2-2026-12-01.txt).
+- **Score 4.2/5, verdict: "a brilliantly packaged, ruthlessly
+  documented submission whose polished illusion of real-time autonomy
+  partially conceals static test loops and decoupled vault
+  contracts."** Harsher and more useful than round 1.
+- **Finding 1 (real, FIXED): the daily CI scan is not a fallback for
+  the 1-hour tripwire window** — "mathematically absurd" in the
+  reviewer's words. Fixed the same morning: a new hourly watcher
+  (`.github/workflows/tripwire-watch.yml`, cron `0 * * * *`, same 4
+  secrets, opens a 2-tx window then `tripwire.mjs watch --once`,
+  continue-on-error so a transient RPC outage does not spam failure
+  mail). First manual dispatch run green the same morning (run
+  46554405349, job "watch", conclusion success). Worst-case detection
+  is now ~1–2 h given GitHub's cron queue — near-real-time, not
+  real-time; THREAT_MODEL.md says so plainly. The workflow file was
+  created via the GitHub web UI because the VM's `gh` token has no
+  `workflow` scope (scopes: gist, read:org, repo) and GitHub refuses
+  workflow-file pushes from it (commit 13f7caa).
+- **Finding 2 (real, NOT fixable before the deadline): agent pays via
+  the native authenticator link, not through the vault** — only 3
+  manual guardian withdrawals ever touched the vault. This is the
+  documented two-lane architecture (DECISIONS.md): the guardian key
+  never lives on the agent server, so the agent cannot call
+  `withdraw()` itself. Rewiring it needs a v3 contract + a full re-do
+  of the evidence. The vault path is proven by the 3 real withdrawals
+  + the drill; the link path by the 15 daily-run payments.
+- **Finding 3 (fair, not changed): static replay loop** — the same 3
+  proposals every daily run. They are recurring bills (hosting, domain,
+  API credits), so the same set is expected; each run still re-evaluates
+  them fresh and re-verifies the vendor signature. A dynamic proposal
+  generator would risk the deterministic test assertions.
+- **Finding 4 (nuance, acknowledged): payments-array storage growth**
+  — every `withdraw()` pushes a struct, and the window loop scans all
+  entries inside the last 24h. At our scale (3 payments/day) this is
+  negligible; at institutional volume it is sloppy gas economics.
+  Pruning needs a redeploy — documented as a future improvement.
+- **Finding 5 (real, NOT fixable): plaintext invoices** — proposals
+  are public JSON, unlike QoreGuard's ML-KEM-1024 sealed invoices.
+  Sealing needs new crypto and a new agent flow — out of scope before
+  the deadline.
+
 ## Rival re-check (1 Dec ~07:52 WIB) + judge-repro script
 
 - QoreGuard pushed 30 Nov 22:47 UTC (05:47 WIB, 30 min after my 05:17
