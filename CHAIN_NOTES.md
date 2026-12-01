@@ -246,6 +246,27 @@ an on-chain re-verification — it trusted the tx hashes we recorded.
   root. No contract change: the vault is deployed and neither finding
   warrants a v3 redeploy two days before the deadline.
 
+## Rival re-check (1 Dec ~07:52 WIB) + judge-repro script
+
+- QoreGuard pushed 30 Nov 22:47 UTC (05:47 WIB, 30 min after my 05:17
+  check): 2 small commits — "video script: the proof slide takes the check
+  count from one constant" + "dashboard: the approval-nonce card reads the
+  chain's counter". Polish, no new capability. Invoice Leash quiet since
+  30 Nov 02:57 UTC (daily run only). Veilbooks quiet since 30 Nov 19:01
+  UTC (UI polish). QoreAgent Vault dead since 27 Nov. Order unchanged.
+- **What would match the rivals' remaining edges — and why it is NOT
+  being built:** QoreGuard's per-vendor caps, ML-KEM-1024 sealed invoices
+  and fUSD settlement would each need a v3 contract + a full re-do of the
+  evidence (deploy, withdrawals, drill, tripwire demo, video) 2 days
+  before the deadline. That is a rebuild that risks the verified proof,
+  not an upgrade. The remaining real levers are the daily runs stacking
+  proof (21 / 16.1 QOR after run #15, 2 Dec), the final page refresh,
+  and People's Choice votes 6–15 Dec.
+- **Shipped instead:** `scripts/judge-repro.sh` — one command that
+  re-proves everything from a fresh clone (deps → 37 Node + 31 Forge →
+  red-team 11/11 → live vault status → 12/12 live Pages checks), read-only.
+  Verified green 1 Dec ~07:55 WIB. Documented in README + JUDGES.md.
+
 ## Local test evidence, v2 (no chain)
 
 - `forge test`: 31 passed, 0 failed (11 v1 + 20 v2, incl. the

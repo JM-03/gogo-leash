@@ -77,6 +77,7 @@ npm install
 npm run forge-std      # one-time: install forge-std
 npm test               # 37 Node tests + 31 Forge tests — green, no account needed
 npm run verify         # npm test + red-team suite (read-only, live vault) — 79 automated checks in total
+bash scripts/judge-repro.sh  # everything above + live vault status + live Pages, in one command
 ```
 
 ## Layout
