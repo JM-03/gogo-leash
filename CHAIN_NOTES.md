@@ -203,6 +203,20 @@ Full numbers sweep, every figure checked against its live source:
   1 QOR / nonce 3, and the narration never claims the new badges/daily-runs
   UI. The polished console is what judges see live; the video is a record,
   not a live mirror.
+  **OVERRULED 1 Dec ~07:18 WIB (Elgi: "udh gitu doang?") — video v3
+  re-recorded.** The v2 cut showed the pre-polish pages and the lab stat
+  "5 PAID" while the live lab says "15 · 11.5 QOR" — a judge comparing video
+  vs live pages would see a mismatch. Console + lab re-shot against the
+  polished PUBLIC pages (new tools: video/tools/proxy-console.mjs,
+  record-console-public.mjs, build-v3.sh); diagram/terminal/close recovered
+  frame-exact from the v2 mp4 because /tmp/vidrec had been wiped by a VM
+  restart; narration unchanged (the script never states a payment total).
+  New file: 85.632 s, 3,842,986 bytes, sha256
+  `e330d08ff918ec050dff92bcb4aecffc2468956ae95a55f24b3f8eaf9375892d`.
+  Frame-verified: seg1 shows badges + daily runs + QoreX, seg4 shows attack
+  #3 BLOCKED + VERIFIED + PAID live. **Lesson: node_modules/puppeteer-core
+  was a dangling symlink into /tmp/pptr (wiped) — reinstalled into a fresh
+  dir and COPIED (real files, incl. all deps) into node_modules this time.**
 
 ## Local test evidence, v2 (no chain)
 
