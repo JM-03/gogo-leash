@@ -47,11 +47,13 @@ test("tools/list returns all five tools", async () => {
 
 test("list_proposals scores the real proposals file", async () => {
   const rows = toolResult(await call("tools/call", { name: "list_proposals", arguments: {} }));
-  assert.equal(rows.length, 5);
+  assert.equal(rows.length, 6);
   assert.equal(rows[0].name, "Server hosting — November");
   assert.equal(rows[0].verdict, "READY");
   assert.equal(rows[2].verdict, "SKIP"); // unknown sender, 5 QOR
   assert.equal(rows[4].verdict, "SKIP"); // 0.9 QOR over the daily remainder
+  assert.equal(rows[5].name, "Backup storage — November");
+  assert.equal(rows[5].verdict, "READY"); // 4th READY proposal (INV-2026-11-002)
 });
 
 test("evaluate_proposal approves the vendor and refuses the stranger", async () => {

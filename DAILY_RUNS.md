@@ -44,6 +44,11 @@ Together with the first hand-run agent session (28 Nov ~00:45 WIB, 3 paid,
 2.3 QOR), the agent has paid **15 payments totalling 11.5 QOR**, all hybrid
 ML-DSA-87 verified, with 10 proposals refused as designed (2 per run).
 
+From run #14 (1 Dec): a 4th READY proposal joins — Backup storage 0.5 QOR
+(vendor-signed `INV-2026-11-002`) — so each run pays **4 proposals / 2.8 QOR**,
+with the same 2 refused as designed. Run #14 lands ~16:50–18:08 WIB; totals
+then become 19 payments / 14.3 QOR across 6 sessions.
+
 ## Activation (needs Elgi, once, in the GitHub web UI)
 
 The workflow is in the repo, but it cannot run until 4 secrets exist

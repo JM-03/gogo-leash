@@ -33,10 +33,10 @@ unless the chain says so**:
 
 | What | Address / tx |
 | --- | --- |
-| **Vault v2** | [`0x9C254f3bBAFa6d4C03196c8C65C0d30F2cD57B0f`](https://explore.qore.network/address/0x9C254f3bBAFa6d4C03196c8C65C0d30F2cD57B0f) — 3 QOR deposit, 1.0 QOR after 3 withdrawals + a 0.3 QOR top-up (28 Nov, tx `0xb3d0356c…`) so the vault holds exactly what the demo video states (rolling 24h window, tripwire) |
+| **Vault v2** | [`0x9C254f3bBAFa6d4C03196c8C65C0d30F2cD57B0f`](https://explore.qore.network/address/0x9C254f3bBAFa6d4C03196c8C65C0d30F2cD57B0f) — 3 QOR deposit + 0.3 QOR top-up (28 Nov, tx `0xb3d0356c…`) + 2 QOR top-up (1 Dec, tx `0x39aee28b…`), minus 4 withdrawals (0.8 + 0.5 + 1.0 + 1.0 QOR) = **2.0 QOR, nonce 4** (verified live 1 Dec ~10:0x WIB; rolling 24h window, tripwire) |
 | **Owner / guardian** | `qor109mtxsjsry5v9d0gl8xhpavkhlce240edhxftr` (EVM `0x7976B342501928c2b5E8f9cd70f596bfF19555f9`) |
 | **Agent link** | 1 QOR/payment, 3 QOR/day, 24h, tier `pqc` hybrid-verified — tx `9C1A4B49C83E3DCD1B9299025A7C5410C831041D1DA0E6C67614CF9770495938` |
-| **Payments paid** | 15 payments, 11.5 QOR — first run 0.8 / 0.5 / 1.0 QOR, txs `F96612BECA02D6337A4E53488DD5699C3E1336783CF743905327B68E3F3091B6`, `CC6672ABB4B8A9F7A994514A51029C6F889F7A5E46E857C6C38FDBE6CC00D7B2`, `1B08400B39C3F2FECF77B3541C449BE16A913D2B28E0F96A028DC26257C2AC56`, then the same 3 READY proposals paid again in each daily run (#10–#13, 2.3 QOR each) — see the run log in [DAILY_RUNS.md](DAILY_RUNS.md) |
+| **Payments paid** | 15 payments, 11.5 QOR — first run 0.8 / 0.5 / 1.0 QOR, txs `F96612BECA02D6337A4E53488DD5699C3E1336783CF743905327B68E3F3091B6`, `CC6672ABB4B8A9F7A994514A51029C6F889F7A5E46E857C6C38FDBE6CC00D7B2`, `1B08400B39C3F2FECF77B3541C449BE16A913D2B28E0F96A028DC26257C2AC56`, then the same 3 READY proposals paid again in each daily run (#10–#13, 2.3 QOR each); from run #14 a 4th READY proposal joins (Backup storage 0.5 QOR, vendor-signed `INV-2026-11-002`) — 2.8 QOR per run — see the run log in [DAILY_RUNS.md](DAILY_RUNS.md) |
 | **Q-Day drill** | forged PQ signature refused (`BadPqcSignature`); real 0.8 QOR withdrawal paid — tx [`0xe5e33881dbe9b183505d6b4b31f5d480264a33d9ab5a335b4ab47f8b0b08e45b`](https://explore.qore.network/tx/6FD5D69E45DDFB8240DD2019A5BFC335607CF7BDF90DD7CC30A44BC585DD5AC4) |
 | **Vendor signatures** | the vendor signs each invoice with its own ML-DSA-87 key; the agent verifies it locally + against the on-chain `pqcVerify` precompile before paying — real invoice `INV-2026-11-001` VERIFIED, tampered + wrong-amount REFUSED — see `agent/vendor-sig.mjs` |
 | **MCP server** | read-only stdio JSON-RPC (`agent/mcp-server.mjs`, 5 tools: vault status, proposals, evaluation, drill, tripwire) — no keys, no spend |
@@ -53,7 +53,7 @@ unless the chain says so**:
 | Version | What changed | Evidence |
 | --- | --- | --- |
 | v1 (27 Nov) | PQ-signed withdrawals + allowlist + caps + kill switch; UTC calendar-day cap | vault `0xC82274b0…`, 2 withdrawals, 11 Forge tests |
-| v2 (28 Nov) | rolling 24h window (closes the v1 midnight hole) + tripwire auto-pause + v1 signatures dead | vault `0x9C254f3b…`, 3 withdrawals, 31 Forge tests, fuzz-tested window accounting |
+| v2 (28 Nov) | rolling 24h window (closes the v1 midnight hole) + tripwire auto-pause + v1 signatures dead | vault `0x9C254f3b…`, 4 withdrawals, 31 Forge tests, fuzz-tested window accounting |
 
 ## The Q-Day drill (the demo)
 

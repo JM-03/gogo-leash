@@ -97,6 +97,8 @@ itself because a reverted `withdraw()` rolls its counter back too).
 | Guardian-signed withdrawal 0.8 QOR | `0xe5e33881dbe9b183505d6b4b31f5d480264a33d9ab5a335b4ab47f8b0b08e45b` | WITHDRAWN, nonce 0 → 1 |
 | Guardian-signed withdrawal 0.5 QOR | `0x1251e86d902c2f903b53f7b6d0451a4f3c488ac309ae0d66458cd0fe4e1db2ed` | WITHDRAWN, nonce 1 → 2 |
 | Guardian-signed withdrawal 1.0 QOR | `0xef20982fbbb18c8ce798f1098f9b0c20975a60a02c572c60329620ff3518d358` | WITHDRAWN, nonce 2 → 3 |
+| Top-up 2 QOR (1 Dec) | `0x39aee28bf4420e841ffa4653472a6fee49697947204edb487209e072adbd5b9b` (block 11063121, native `78892A3ACACAB3F54F1768F2674DFE8245B4C4F1414C9E177A662071AD2374A9`) | DEPOSITED, status 1 |
+| Guardian-signed withdrawal 1.0 QOR — full per-tx cap (1 Dec) | `0x9f9c7ef2c82c29f574fbe757d649b79a4816636b156679c308b85c3cd598584a` (block 11063124, native `B98A3E05913125E120E2CD6FBC5809131E49C931DD436A3A9B2E0BC356B307A5`) | WITHDRAWN, nonce 3 → 4 |
 
 Vault v2 after the payments: 0.7 QOR, nonce 3, spent in rolling window
 2.3 QOR, caps 1 QOR/payment, 3 QOR/rolling 24h, kill switch off, tripwire
@@ -104,6 +106,28 @@ Vault v2 after the payments: 0.7 QOR, nonce 3, spent in rolling window
 owner deposited 0.3 QOR (`0xb3d0356cf2212b18511e74e68343dc5ba8ee1422413bc0422aefa7ad9c8c7c33`,
 window `3F96A4FDD1CD40EE97543FA955285F0F8C658CBF67230A5AC1A22BAA34583B4A`) so the
 vault holds exactly 1.0 QOR — the figure the demo video narration states.
+
+**1 Dec upgrade package (rival re-check → outdo the pack, no redeploy).** A fresh
+re-check of the whole AI Agents track (59 entries, see the goal workspace file
+`RIVAL_RECHECK_2026-12-01.md`) put #2 as a 4-way fight (us, Steward, QoreGuard,
+Sentinel) instead of a comfortable lead, so two upgrades shipped the same morning,
+both without touching the v2 contract:
+- **Vault topped up + max-cap withdrawal (above).** Vault now **2.0 QOR, nonce 4,
+  spent in rolling window 1.0 QOR**, caps 1/3, kill switch off, tripwire 1 trip
+  (verified live 1 Dec ~10:0x WIB). The "museum piece" criticism — a vault holding
+  exactly one payment — no longer holds: the vault is funded above one max-cap
+  withdrawal and was just used at the full cap.
+- **4th READY proposal.** `Backup storage — November`, 0.5 QOR, invoice
+  `INV-2026-11-002`, vendor-signed by the gas wallet's ML-DSA-87 key (signature
+  verified locally + on-chain precompile before it was added). `node
+  agent/leash.mjs propose` now scores **6 proposals — 4 READY (2.8 QOR),
+  2 refused** (unknown sender not allowlisted; 0.9 QOR over the daily remainder
+  0.2 QOR). The daily run pays 2.8 QOR from run #14, so the recurring-bill set is
+  no longer identical every day — the static-replay criticism from the Gemini
+  reviews is answered without a v3.
+- **`scripts/native-lookup.mjs` (new).** Automates the EVM-hash → native-hash
+  lookup above (receipt → block → sha256 of the raw tx → keccak check), read-only,
+  no keys. Both 1 Dec txs were verified with it (keccak(raw)==evm: true).
 
 **Live tripwire demo — DONE 30 Nov ~10:37 WIB (Elgi's go-ahead).** Window
 `B465BDB219844BC6C77BE07622757B23958D31929F5D2C58D4BFE863DF54BCAE` (600
