@@ -45,9 +45,15 @@ owner's wallet.
   documented future improvement, not a live risk at demo scale.
 - **Tripwire watcher is a single off-chain process.** If the watcher is
   down during an attack, the vault loses automatic tripping until the
-  guardian trips manually or the next daily CI run
-  (`tripwire.mjs watch --once`) fires. Running the watcher on multiple
-  independent nodes is a documented future step.
+  guardian trips manually or the next scheduled scan fires. The daily
+  agent run's scan is NOT a real-time fallback for the 1-hour tripwire
+  window — an independent review (round 2, 1 Dec) called that out, and
+  it is right. Since 1 Dec the watcher also runs **hourly**
+  (`.github/workflows/tripwire-watch.yml`), so a burst of 3 forged
+  withdrawals is caught by the next run, worst case ~1–2 h given GitHub's
+  cron queue. That is near-real-time, not real-time: a persistent daemon
+  would still be faster. Running the watcher on multiple independent
+  nodes remains a documented future step.
 - **EVM lane honesty.** Ethereum-style transactions carry no post-quantum
   signature (`qore-cli pq status` reports `tier: classical, reason:
   evm_lane`). The vault's PQ protection is the contract checking an
