@@ -45,6 +45,21 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Write testnet keys (throwaway, testnet only)
+        env:
+          OWNER_MNEMONIC: ${{ secrets.GOGO_OWNER_MNEMONIC }}
+          GAS_MNEMONIC: ${{ secrets.GOGO_GAS_MNEMONIC }}
+          AGENT_ED25519_KEY: ${{ secrets.GOGO_AGENT_ED25519_KEY }}
+          PRIVATE_KEY: ${{ secrets.GOGO_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.config/gogo-leash
+          printf 'QORE_MNEMONIC="%s"\n' "$OWNER_MNEMONIC" > ~/.config/gogo-leash/owner.env
+          chmod 600 ~/.config/gogo-leash/owner.env
+          printf 'AGENT_ED25519_KEY=%s\nGAS_MNEMONIC="%s"\n' "$AGENT_ED25519_KEY" "$GAS_MNEMONIC" > ~/.config/gogo-leash/agent.env
+          chmod 600 ~/.config/gogo-leash/agent.env
+          printf 'QORE_MNEMONIC="%s"\nPRIVATE_KEY=%s\nVAULT_ADDRESS=%s\n' "$OWNER_MNEMONIC" "$PRIVATE_KEY" "$VAULT_ADDRESS" > .env
+          chmod 600 .env
+
       - name: Tripwire watch (one scan, no window — a clean scan costs nothing)
         id: scan
         continue-on-error: true
