@@ -254,14 +254,6 @@ an on-chain re-verification — it trusted the tx hashes we recorded.
   chain's counter". Polish, no new capability. Invoice Leash quiet since
   30 Nov 02:57 UTC (daily run only). Veilbooks quiet since 30 Nov 19:01
   UTC (UI polish). QoreAgent Vault dead since 27 Nov. Order unchanged.
-- **What would match the rivals' remaining edges — and why it is NOT
-  being built:** QoreGuard's per-vendor caps, ML-KEM-1024 sealed invoices
-  and fUSD settlement would each need a v3 contract + a full re-do of the
-  evidence (deploy, withdrawals, drill, tripwire demo, video) 2 days
-  before the deadline. That is a rebuild that risks the verified proof,
-  not an upgrade. The remaining real levers are the daily runs stacking
-  proof (21 / 16.1 QOR after run #15, 2 Dec), the final page refresh,
-  and People's Choice votes 6–15 Dec.
 - **Shipped instead:** `scripts/judge-repro.sh` — one command that
   re-proves everything from a fresh clone (deps → 37 Node + 31 Forge →
   red-team 11/11 → live vault status → 12/12 live Pages checks), read-only.
