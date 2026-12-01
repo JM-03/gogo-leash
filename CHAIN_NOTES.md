@@ -218,6 +218,34 @@ Full numbers sweep, every figure checked against its live source:
   was a dangling symlink into /tmp/pptr (wiped) — reinstalled into a fresh
   dir and COPIED (real files, incl. all deps) into node_modules this time.**
 
+## Independent second-model review (1 Dec ~07:30 WIB, Elgi: "review independen?")
+
+Gemini reviewed the repo as a fest judge would (package: README, JUDGES,
+SUBMISSION, CHAIN_NOTES, REDTEAM, THREAT_MODEL, DECISIONS, DAILY_RUNS,
+CBOM, AI_USAGE, both vault contracts, policy.json, proposals.json,
+deployment.json, red-team summary — 98 KB, HEAD 22849bd). The flagship
+model (gemini-4-hydrogen) 503'd twice, so the review ran on
+gemini-3.5-flash-lite. Full text kept in the goal workspace hidden_files
+(gemini-review-2026-12-01.txt); it is a review of OUR OWN documents, not
+an on-chain re-verification — it trusted the tx hashes we recorded.
+- **All 7 headline claims VERIFIED** against the package: 79 checks,
+  15 payments / 11.5 QOR, QoreX Verified, tripwire fired live 30 Nov,
+  rolling window, vendor sigs verified before paying, daily runs green.
+  No contradictory claim found. Contract review: check order, nonce,
+  message tags, access control all correct.
+- **Score 4.9/5, verdict "Likely 1st"** — strongest reason: proof of
+  execution (every claim backed by an on-chain tx + the 79-check harness).
+  Treat this as a second opinion, not a judge's verdict.
+- **Findings + our response:** [Major] unbounded `payments` array —
+  answered in THREAT_MODEL.md (read gas is bounded by the 24h window,
+  spam needs a guardian signature + is capped at 3 QOR/day; state bloat
+  only, pruning is a future improvement). [Minor] tripwire watcher is a
+  single off-chain process — answered in THREAT_MODEL.md (manual trip +
+  daily CI run are the fallback; multi-node redundancy is a future step).
+  The "centralised guardian" note was already documented as the trust
+  root. No contract change: the vault is deployed and neither finding
+  warrants a v3 redeploy two days before the deadline.
+
 ## Local test evidence, v2 (no chain)
 
 - `forge test`: 31 passed, 0 failed (11 v1 + 20 v2, incl. the
