@@ -1,0 +1,68 @@
+# .github/workflows/tripwire-watch.yml — the tripwire watcher, every hour.
+#
+# Why this exists: the vault's tripwire only works if someone is watching.
+# The daily agent run scans once a day, but the tripwire window is 1 hour —
+# a daily scan is not a real-time fallback for a 1-hour window (an
+# independent review called that out, round 2, 1 Dec 2026). This workflow
+# scans every hour instead, so a burst of 3 forged withdrawals is caught
+# by the next run, worst case ~1–2 h given GitHub's cron queue.
+#
+# What it does: opens a small EVM window (so a trip can land), then runs
+# `tripwire.mjs watch --once` — one scan of recent blocks; if 3 reverted
+# withdraw() calls to the vault happened inside the window, it submits
+# trip() itself and the vault pauses. Zero failures means exit 0, no tx.
+#
+# The watch step is continue-on-error on purpose: a failed scan (e.g. a
+# transient RPC outage) is an ops hiccup, not a security event — the next
+# hourly run retries, and the daily agent run still alarms loudly if the
+# chain is unreachable. A trip that fires is recorded on chain either way.
+#
+# Needs the same 4 repo secrets as the daily run (Settings -> Secrets and
+# variables -> Actions): GOGO_OWNER_MNEMONIC, GOGO_GAS_MNEMONIC,
+# GOGO_AGENT_ED25519_KEY, GOGO_PRIVATE_KEY (owner EVM key, only used if
+# the tripwire must trip). All four are THROWAWAY diana-testnet-only keys.
+name: Tripwire watch (hourly)
+
+on:
+  schedule:
+    - cron: "0 * * * *" # every hour
+  workflow_dispatch: # run it by hand from the Actions tab
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    env:
+      VAULT_ADDRESS: "0x9C254f3bBAFa6d4C03196c8C65C0d30F2cD57B0f" # quoted: YAML reads a bare 0x... value as an int and rejects it
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Write testnet keys (throwaway, testnet only)
+        env:
+          OWNER_MNEMONIC: ${{ secrets.GOGO_OWNER_MNEMONIC }}
+          GAS_MNEMONIC: ${{ secrets.GOGO_GAS_MNEMONIC }}
+          AGENT_ED25519_KEY: ${{ secrets.GOGO_AGENT_ED25519_KEY }}
+          PRIVATE_KEY: ${{ secrets.GOGO_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.config/gogo-leash
+          printf 'QORE_MNEMONIC="%s"\n' "$OWNER_MNEMONIC" > ~/.config/gogo-leash/owner.env
+          chmod 600 ~/.config/gogo-leash/owner.env
+          printf 'AGENT_ED25519_KEY=%s\nGAS_MNEMONIC="%s"\n' "$AGENT_ED25519_KEY" "$GAS_MNEMONIC" > ~/.config/gogo-leash/agent.env
+          chmod 600 ~/.config/gogo-leash/agent.env
+          printf 'QORE_MNEMONIC="%s"\nPRIVATE_KEY=%s\nVAULT_ADDRESS=%s\n' "$OWNER_MNEMONIC" "$PRIVATE_KEY" "$VAULT_ADDRESS" > .env
+          chmod 600 .env
+
+      - name: Open a small EVM window (so a trip can land if one fires)
+        env:
+          QORE_WINDOW_TXS: "2"
+        run: node scripts/window.mjs open
+
+      - name: Tripwire watch (one scan)
+        continue-on-error: true
+        run: node agent/tripwire.mjs watch --once
