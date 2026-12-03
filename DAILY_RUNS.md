@@ -37,16 +37,19 @@ alarm — check the Actions log, not a silent failure.
 | #13 | 30 Nov ~18:08 | ✅ success — [46406520679](https://github.com/JM-03/gogo-leash/actions/runs/46406520679) | 3 paid, 2.3 QOR | 11/11 | 0/3 |
 | #14 | 2 Dec ~01:43 | ✅ success — [46718070228](https://github.com/JM-03/gogo-leash/actions/runs/46718070228) | 4 paid, 2.8 QOR | 11/11 | 0/3 |
 | #15 | 3 Dec ~01:14 | ✅ success — [46936773014](https://github.com/JM-03/gogo-leash/actions/runs/46936773014) (manual dispatch — the 2 Dec 02:00 UTC slot never fired) | 4 paid, 2.8 QOR | 11/11 | 0/3 |
+| #16 | 3 Dec ~06:55 | ✅ success — [46998955563](https://github.com/JM-03/gogo-leash/actions/runs/46998955563) (scheduled — the 2 Dec slot eventually fired 21h55m late, 4 min before the deadline) | 4 paid, 2.8 QOR | 11/11 | 0/3 |
 
 Scheduled for 09:00 WIB, the runs actually land around 16:50 WIB —
 GitHub's cron queue is slow at 02:00 UTC (run #14 landed 2 Dec ~01:43 WIB —
 16h43m late, the slowest yet). Run #15's scheduled slot never fired at all;
 it was started by hand via workflow_dispatch and landed 3 Dec ~01:14 WIB.
-One green run per day is what matters, and that holds.
+Run #16 is the same 2 Dec slot eventually firing on its own — 21h55m late,
+landing 3 Dec ~06:55 WIB, four minutes before the deadline. One green run per
+day is what matters, and that holds.
 
 Together with the first hand-run agent session (28 Nov ~00:45 WIB, 3 paid,
-2.3 QOR), the agent has paid **23 payments totalling 17.1 QOR**, all hybrid
-ML-DSA-87 verified, with 14 proposals refused as designed (2 per run).
+2.3 QOR), the agent has paid **27 payments totalling 19.9 QOR**, all hybrid
+ML-DSA-87 verified, with 16 proposals refused as designed (2 per run).
 
 From run #14 (1 Dec): a 4th READY proposal joins — Backup storage 0.5 QOR
 (vendor-signed `INV-2026-11-002`) — so each run pays **4 proposals / 2.8 QOR**,
@@ -54,7 +57,10 @@ with the same 2 refused as designed. Run #14 landed 2 Dec ~01:43 WIB: 4 paid /
 2.8 QOR (the vendor signature was verified in the run log itself) — totals now
 19 payments / 14.3 QOR across 6 sessions. Run #15 landed 3 Dec ~01:14 WIB
 (manual dispatch): 4 paid / 2.8 QOR — totals now 23 payments / 17.1 QOR across
-7 sessions. This is the last daily run before the deadline (3 Dec 06:59 WIB).
+7 sessions. Run #16 landed 3 Dec ~06:55 WIB (scheduled, 21h55m late): 4 paid /
+2.8 QOR — totals now 27 payments / 19.9 QOR across 8 sessions. The deadline
+(3 Dec 06:59 WIB) has passed; daily runs continue as proof-of-life through
+judging (winners 16 Dec).
 
 ## Activation (needs Elgi, once, in the GitHub web UI)
 
