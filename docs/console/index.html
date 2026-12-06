@@ -67,7 +67,7 @@
   <section>
     <h2>Daily live runs</h2>
     <div class="row"><span class="k">Runs #10–#13</span><span class="v"><span class="pill green">all green</span> · GitHub Actions, 09:00 WIB daily</span></div>
-    <div class="row"><span class="k">Payments to date</span><span class="v">27 payments · 19.9 QOR · 16 refused as designed</span></div>
+    <div class="row"><span class="k">Payments to date</span><span class="v">35 payments · 25.5 QOR · 20 refused as designed</span></div>
     <div class="row"><span class="k">Run log</span><span class="v"><a href="https://github.com/JM-03/gogo-leash/blob/main/DAILY_RUNS.md">DAILY_RUNS.md</a></span></div>
   </section>
   <section id="qorex">
@@ -155,7 +155,7 @@ async function load() {
   h.push('<table><thead><tr><th>Amount</th><th>Transaction</th><th>Result</th></tr></thead><tbody>');
   PAID.forEach(p => h.push(`<tr><td>${p.qor} QOR</td><td><a class="mono" href="${EXPLORER_TX}${p.tx}">0x${short(p.tx, 8)}</a></td><td><span class="pill green">PAID</span></td></tr>`));
   h.push('</tbody></table>');
-  h.push('<p class="muted" style="font-size:.82rem">…plus 12 more payments in daily runs #10–#13 (2.3 QOR each) and 4 each in runs #14–#16 (2.8 QOR) — 27 payments / 19.9 QOR in total, all hybrid-verified. Full log in <a href="https://github.com/JM-03/gogo-leash/blob/main/DAILY_RUNS.md">DAILY_RUNS.md</a>.</p>');
+  h.push('<p class="muted" style="font-size:.82rem">…plus 12 more payments in daily runs #10–#13 (2.3 QOR each) and 4 each in runs #14–#18 (2.8 QOR) — 35 payments / 25.5 QOR in total, all hybrid-verified. Full log in <a href="https://github.com/JM-03/gogo-leash/blob/main/DAILY_RUNS.md">DAILY_RUNS.md</a>.</p>');
   h.push('<p class="muted" style="font-size:.82rem">Explorer links: it opens on Mainnet by default — switch it to Testnet (diana), or the transactions show as "not found".</p>');
   h.push('<p class="muted" style="font-size:.82rem">Two more payments were refused as designed: 5 QOR to a stranger (not allowlisted) and 0.9 QOR over the daily remainder.</p>');
   h.push('</section>');
